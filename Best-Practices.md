@@ -157,25 +157,49 @@ public async Task<UserDto> Handle(GetUserQuery query, CancellationToken cancella
 
 ## Command Patterns
 
-### Publish Notifications After Commands
+### Limit return types from Commands to Ids
 
 ```csharp
-public class CreateUserCommandHandler : ICommandHandler<CreateUserCommand, int>
+// Good - returns the User Id
+public class CreateUserCommandHandler : ICommandHandler<CreateUserCommand, Guid>
 {
     private readonly IMediator _mediator;
 
-    public async Task<int> Handle(CreateUserCommand command, CancellationToken ct)
+    public async Task<Guid> Handle(CreateUserCommand command, CancellationToken ct)
     {
-        // 1. Execute business logic
-        var user = new User { Name = command.Name, Email = command.Email };
+        var user = new User { Id = Guid.New(), Name = command.Name, Email = command.Email };
         await _repository.AddAsync(user, ct);
         
-        // 2. Publish notification
-        await _mediator.PublishAsync(
-            new UserCreatedNotification(user.Id, user.Name, user.Email),
-            ct);
-        
         return user.Id;
+    }
+}
+
+// Bad - returns a DTO
+public class CreateUserCommandHandler : ICommandHandler<CreateUserCommand, User>
+{
+    private readonly IMediator _mediator;
+
+    public async Task<User> Handle(CreateUserCommand command, CancellationToken ct)
+    {
+        var user = new User { Id = Guid.New(), Name = command.Name, Email = command.Email };
+        await _repository.AddAsync(user, ct);
+        
+        return user;
+    }
+}
+
+// Alternative - provide the Id in the Creation Command
+public class CreateUserCommandHandler : ICommandHandler<CreateUserCommand>
+{
+    private readonly IMediator _mediator;
+
+    public async Task  Handle(CreateUserCommand command, CancellationToken ct)
+    {
+        // The expected User Id is part of the command
+        var user = new User { Id = command.UserId, Name = command.Name, Email = command.Email };
+        await _repository.AddAsync(user, ct);
+
+        // Nothing returned
     }
 }
 ```
