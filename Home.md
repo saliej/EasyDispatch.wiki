@@ -4,14 +4,13 @@ A lightweight, high-performance Mediator library for .NET focused on ease-of-use
 
 ## Features
 
-- **Simple API** - Minimal boilerplate, maximum productivity
+- **Simple API** - Minimal boilerplate, intuitive API
 - **CQRS Support** - Clean separation of queries, commands, and notifications
 - **Streaming Queries** - Handle large datasets efficiently with `IAsyncEnumerable`
 - **Pipeline Behaviors** - Add cross-cutting concerns like logging, validation, and performance monitoring
 - **Polymorphic Dispatch** - Notifications can be handled by base class and interface handlers
 - **Startup Validation** - Catch missing or duplicate handlers at application startup
 - **OpenTelemetry Support** - Built-in Activity tracing for observability
-- **High Performance** - Reflection caching and optimized execution paths
 
 ## Quick Start
 
