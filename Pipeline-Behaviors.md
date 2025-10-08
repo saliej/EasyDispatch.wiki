@@ -462,27 +462,6 @@ public class CachingBehavior<TMessage, TResponse> : IPipelineBehavior<TMessage, 
 public record GetRealTimeDataQuery() : IQuery<RealtimeData>;
 ```
 
-## Testing Behaviors
-
-```csharp
-[Fact]
-public async Task LoggingBehavior_LogsExecution()
-{
-    // Arrange
-    var logger = Substitute.For<ILogger<LoggingBehavior<TestQuery, string>>>();
-    var behavior = new LoggingBehavior<TestQuery, string>(logger);
-    var query = new TestQuery();
-    Func<Task<string>> next = () => Task.FromResult("result");
-    
-    // Act
-    await behavior.Handle(query, next, CancellationToken.None);
-    
-    // Assert
-    logger.Received(1).LogInformation(Arg.Is<string>(s => s.Contains("Handling")));
-    logger.Received(1).LogInformation(Arg.Is<string>(s => s.Contains("Handled")));
-}
-```
-
 ## See Also
 
 - [Configuration](Configuration) - Register behaviors
