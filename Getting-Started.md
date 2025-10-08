@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Installation
 
 Install EasyDispatch via NuGet:
