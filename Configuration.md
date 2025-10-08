@@ -114,7 +114,7 @@ options.NotificationPublishStrategy = NotificationPublishStrategy.ParallelNoWait
 
 ## Startup Validation
 
-Validate handler registration at application startup:
+**NB: One or more Assemblies must be specified for the purpose of message type scanning**
 
 ### None (Default)
 
@@ -292,7 +292,8 @@ services.AddMediator(options =>
         typeof(SendWelcomeEmailHandler)
     };
     
-    options.StartupValidation = StartupValidation.None; // NB: StartupValidation requires assemblies to be specified for Message Type scanning!
+    // NB: StartupValidation requires assemblies to be specified for Message Type scanning!
+    options.StartupValidation = StartupValidation.None;
 });
 ```
 
