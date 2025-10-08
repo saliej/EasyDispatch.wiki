@@ -411,35 +411,6 @@ services.AddMediator(typeof(Program).Assembly)
     .AddOpenBehavior(typeof(PerformanceBehavior<,>));  // 5. Finally performance
 ```
 
-Execution flow:
-```
-Request
-  ↓
-Logging (Before)
-  ↓
-Validation (Before)
-  ↓
-Authorization (Before)
-  ↓
-Transaction (Begin)
-  ↓
-Performance (Start Timer)
-  ↓
-Handler
-  ↓
-Performance (Stop Timer)
-  ↓
-Transaction (Commit)
-  ↓
-Authorization (After)
-  ↓
-Validation (After)
-  ↓
-Logging (After)
-  ↓
-Response
-```
-
 ## Common Patterns
 
 ### Conditional Behavior
