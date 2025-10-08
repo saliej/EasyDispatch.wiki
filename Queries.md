@@ -1,5 +1,3 @@
-# Queries
-
 Queries are read operations that fetch data without modifying state. They implement the `IQuery<TResponse>` interface.
 
 ## Basic Query
