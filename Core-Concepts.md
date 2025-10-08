@@ -1,5 +1,3 @@
-# Core Concepts
-
 EasyDispatch implements the Mediator pattern with CQRS (Command Query Responsibility Segregation) principles.
 
 ## Message Types
