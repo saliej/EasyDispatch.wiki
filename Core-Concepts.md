@@ -113,34 +113,6 @@ Common use cases:
 - Transaction management
 - Caching
 
-## Execution Flow
-
-```
-Client
-  ↓
-IMediator.SendAsync()
-  ↓
-Pipeline Behavior 1 (Before)
-  ↓
-Pipeline Behavior 2 (Before)
-  ↓
-Handler.Handle()
-  ↓
-Pipeline Behavior 2 (After)
-  ↓
-Pipeline Behavior 1 (After)
-  ↓
-Return Response
-```
-
-## Design Principles
-
-1. **Separation of Concerns** - Business logic isolated in handlers
-2. **Single Responsibility** - Each handler does one thing
-3. **Dependency Inversion** - Depend on abstractions (interfaces)
-4. **Open/Closed** - Extensible via behaviors without modifying handlers
-5. **Explicit Dependencies** - Clear constructor injection
-
 ## Next Steps
 
 - [Queries](Queries) - Detailed query documentation
