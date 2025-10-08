@@ -13,21 +13,6 @@ public class GetUserQuery : IQuery<UserDto>
 }
 ```
 
-### Include All Required Data
-
-```csharp
-// Good - Self-contained
-public record CreateOrderCommand(
-    int CustomerId,
-    List<OrderItem> Items,
-    ShippingAddress ShippingAddress,
-    PaymentMethod PaymentMethod
-) : ICommand<int>;
-
-// Bad - Missing context
-public record CreateOrderCommand(int CustomerId) : ICommand<int>;
-```
-
 ### Use Descriptive Names
 
 ```csharp
