@@ -28,7 +28,7 @@ services.AddMediator(options =>
 
 ### FailFast (Recommended for Production)
 
-Throws exception if any command or query messages lack handlers or have duplicate handlers, or any messages inherit from multiple message types. Application fails to start.
+Throws exception if any command or query messages lack handlers or have duplicate handlers, or any messages inherit from multiple message types. Exception is thrown on DI registration.
 
 ```csharp
 services.AddMediator(options =>
