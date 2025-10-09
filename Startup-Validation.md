@@ -4,7 +4,7 @@ Startup validation helps catch configuration issues early by validating handler 
 
 ### None (Default)
 
-No validation. Handler resolution errors occur at runtime when messages are dispatched. Messages inheriting from multiple interfaces are allowed (!!).
+No validation. Handler resolution errors occur at runtime when messages are dispatched.
 
 ```csharp
 services.AddMediator(options =>
