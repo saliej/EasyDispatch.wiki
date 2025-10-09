@@ -43,7 +43,6 @@ services.AddMediator(options =>
 ### Message Interface Constraints
 
 **Valid:** Each message implements exactly one message interface 
-**Invalid:** Messages implementing multiple message interfaces
 
 ```csharp
 // Valid - Single message interface
