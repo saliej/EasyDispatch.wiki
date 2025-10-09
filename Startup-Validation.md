@@ -152,31 +152,28 @@ public class EmailUserHandler : INotificationHandler<UserLoggedInNotification> {
 public class UpdateAnalyticsHandler : INotificationHandler<UserLoggedInNotification> { }
 ```
 
-## Error Messages
+### All message types
 
-### Combined Issues
+**Valid:** Messages implement only one EasyDispatch message interface
 
+```csharp
+// Valid - Messages implement one message interface
+public record ValidQuery(int Id) : IQuery<Response>;
+public record ValidStreamingQuery(int Id) : IStreamingQuery<StreamedResponse>;
+public record ValidVoidCommand() : ICommand;
+public record ValidCommandWithResponse(Foo foo) : ICommand<int>;
+public record ValidNotification(FooEvent fooEvent) : INotification;
+
+// Invalid - Messages implement multiple message interfaces
+public record QueryAndCommand(int Id) : IQuery<string>, ICommand;
+public record QueryAndNotification(int Id) : IQuery<string>, INotification;
+public record CommandAndNotification(string Name) : ICommand, INotification;
+public record CommandWithResponseAndNotification(int Value) : ICommand<int>, INotification;
+public record StreamQueryAndCommand(int Count) : IStreamQuery<int>, ICommand;
+public record AllInterfaces(int Count) : IStreamQuery<int>, ICommand, ICommand<int>, IQuery<int>;
 ```
-EasyDispatch startup validation failed. 4 issue(s) found:
 
-Multiple Message Interfaces (1):
-  - 'QueryAndCommand' implements 2 message interfaces: IQuery<>, ICommand. 
-    A message should only implement one message interface.
-
-Missing Handlers (3):
-  - Query 'GetUserQuery' has no registered handler 
-    (expected IQueryHandler<GetUserQuery, UserDto>)
-  - Command 'CreateOrderCommand' has no registered handler 
-    (expected ICommandHandler<CreateOrderCommand, Int32>)
-  - StreamQuery 'GetOrdersStreamQuery' has no registered handler 
-    (expected IStreamQueryHandler<GetOrdersStreamQuery, OrderDto>)
-
-To fix this issue:
-  1. Register exactly one handler for each query/command/stream query
-  2. Remove duplicate handler registrations
-  3. Remove unused message types from the scanned assemblies
-  4. Set StartupValidation to None or Warn to allow startup despite these issues
-```
+## Error Message examples
 
 ### Duplicate Handlers
 
@@ -206,6 +203,30 @@ Multiple Message Interfaces (2):
     A message should only implement one message interface.
   - 'CommandAndNotification' implements 2 message interfaces: ICommand, INotification. 
     A message should only implement one message interface.
+
+To fix this issue:
+  1. Register exactly one handler for each query/command/stream query
+  2. Remove duplicate handler registrations
+  3. Remove unused message types from the scanned assemblies
+  4. Set StartupValidation to None or Warn to allow startup despite these issues
+```
+
+### Combined Issues
+
+```
+EasyDispatch startup validation failed. 4 issue(s) found:
+
+Multiple Message Interfaces (1):
+  - 'QueryAndCommand' implements 2 message interfaces: IQuery<>, ICommand. 
+    A message should only implement one message interface.
+
+Missing Handlers (3):
+  - Query 'GetUserQuery' has no registered handler 
+    (expected IQueryHandler<GetUserQuery, UserDto>)
+  - Command 'CreateOrderCommand' has no registered handler 
+    (expected ICommandHandler<CreateOrderCommand, Int32>)
+  - StreamQuery 'GetOrdersStreamQuery' has no registered handler 
+    (expected IStreamQueryHandler<GetOrdersStreamQuery, OrderDto>)
 
 To fix this issue:
   1. Register exactly one handler for each query/command/stream query
