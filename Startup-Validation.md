@@ -127,26 +127,6 @@ public class EmailUserHandler : INotificationHandler<UserLoggedInNotification> {
 public class UpdateAnalyticsHandler : INotificationHandler<UserLoggedInNotification> { }
 ```
 
-### All message types
-
-**Valid:** Messages implement only one EasyDispatch message interface
-
-```csharp
-// Valid - Messages implement one message interface
-public record ValidQuery(int Id) : IQuery<Response>;
-public record ValidStreamingQuery(int Id) : IStreamingQuery<StreamedResponse>;
-public record ValidVoidCommand() : ICommand;
-public record ValidCommandWithResponse(Foo foo) : ICommand<int>;
-public record ValidNotification(FooEvent fooEvent) : INotification;
-
-// Invalid - Messages implement multiple message interfaces
-public record QueryAndCommand(int Id) : IQuery<string>, ICommand;
-public record QueryAndNotification(int Id) : IQuery<string>, INotification;
-public record CommandAndNotification(string Name) : ICommand, INotification;
-public record CommandWithResponseAndNotification(int Value) : ICommand<int>, INotification;
-public record StreamQueryAndCommand(int Count) : IStreamQuery<int>, ICommand;
-public record AllInterfaces(int Count) : IStreamQuery<int>, ICommand, ICommand<int>, IQuery<int>;
-```
 
 ## Error Message examples
 
