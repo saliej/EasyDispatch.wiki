@@ -4,7 +4,7 @@ Startup validation helps catch configuration issues early by validating handler 
 
 ### None (Default)
 
-No validation. Handler resolution errors occur at runtime when messages are dispatched.
+No validation. Handler resolution errors occur at runtime when messages are dispatched. Messages inheriting from multiple interfaces are allowed (!!).
 
 ```csharp
 services.AddMediator(options =>
@@ -14,17 +14,9 @@ services.AddMediator(options =>
 });
 ```
 
-**Pros:**
-- Fast startup
-- No additional overhead
-
-**Cons:**
-- Configuration errors discovered at runtime
-- May miss issues until specific code paths execute
-
 ### Warn
 
-Logs warnings for missing or duplicate handlers. Application continues to run.
+Logs warnings if any command or query messages lack handlers or have duplicate handlers, or any messages inherit from multiple message types. Application continues to run.
 
 ```csharp
 services.AddMediator(options =>
@@ -34,17 +26,9 @@ services.AddMediator(options =>
 });
 ```
 
-**Pros:**
-- Visibility into potential issues
-- Application still starts
-
-**Cons:**
-- Issues may be overlooked in logs
-- Runtime errors still possible
-
 ### FailFast (Recommended for Production)
 
-Throws exception if any messages lack handlers or have duplicate handlers. Application fails to start.
+Throws exception if any command or query messages lack handlers or have duplicate handlers, or any messages inherit from multiple message types. Application fails to start.
 
 ```csharp
 services.AddMediator(options =>
@@ -53,14 +37,6 @@ services.AddMediator(options =>
     options.StartupValidation = StartupValidation.FailFast;
 });
 ```
-
-**Pros:**
-- Catches issues immediately
-- Forces complete configuration
-- No runtime surprises
-
-**Cons:**
-- Requires all handlers to be registered
 
 ## Validation Rules
 
