@@ -60,7 +60,6 @@ services.AddMediator(options =>
 - No runtime surprises
 
 **Cons:**
-- Slightly slower startup
 - Requires all handlers to be registered
 
 ## Validation Rules
