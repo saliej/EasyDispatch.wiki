@@ -65,6 +65,25 @@ services.AddMediator(options =>
 
 ## Validation Rules
 
+### Message Interface Constraints
+
+**Valid:** Each message implements exactly one message interface
+**Invalid:** Messages implementing multiple message interfaces
+
+```csharp
+// Invalid - Multiple interfaces
+public record InvalidMessage(int Id) : IQuery<string>, ICommand;
+public record AnotherInvalid(int Id) : IQuery<string>, INotification;
+public record AlsoInvalid(int Id) : ICommand, INotification;
+
+// Valid - Single interface
+public record ValidQuery(int Id) : IQuery<string>;
+public record ValidCommand(string Name) : ICommand;
+public record ValidNotification(int Id) : INotification;
+```
+
+A message must be one specific type (query, command, stream query, or notification) - it cannot be multiple types simultaneously.
+
 ### Queries
 
 **Valid:** Exactly one handler per query type
@@ -135,10 +154,14 @@ public class UpdateAnalyticsHandler : INotificationHandler<UserLoggedInNotificat
 
 ## Error Messages
 
-### Missing Handler
+### Combined Issues
 
 ```
-EasyDispatch startup validation failed. 3 issue(s) found:
+EasyDispatch startup validation failed. 4 issue(s) found:
+
+Multiple Message Interfaces (1):
+  - 'QueryAndCommand' implements 2 message interfaces: IQuery<>, ICommand. 
+    A message should only implement one message interface.
 
 Missing Handlers (3):
   - Query 'GetUserQuery' has no registered handler 
@@ -172,6 +195,25 @@ To fix this issue:
   3. Remove unused message types from the scanned assemblies
   4. Set StartupValidation to None or Warn to allow startup despite these issues
 ```
+
+### Multiple Message Interfaces
+
+```
+EasyDispatch startup validation failed. 2 issue(s) found:
+
+Multiple Message Interfaces (2):
+  - 'QueryAndCommand' implements 2 message interfaces: IQuery<>, ICommand. 
+    A message should only implement one message interface.
+  - 'CommandAndNotification' implements 2 message interfaces: ICommand, INotification. 
+    A message should only implement one message interface.
+
+To fix this issue:
+  1. Register exactly one handler for each query/command/stream query
+  2. Remove duplicate handler registrations
+  3. Remove unused message types from the scanned assemblies
+  4. Set StartupValidation to None or Warn to allow startup despite these issues
+```
+
 ## Performance Impact
 
 Startup validation adds minimal overhead:
