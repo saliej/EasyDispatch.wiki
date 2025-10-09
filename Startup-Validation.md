@@ -42,19 +42,20 @@ services.AddMediator(options =>
 
 ### Message Interface Constraints
 
-**Valid:** Each message implements exactly one message interface
+**Valid:** Each message implements exactly one message interface 
 **Invalid:** Messages implementing multiple message interfaces
 
 ```csharp
-// Invalid - Multiple interfaces
+// Valid - Single message interface
+public record ValidQuery(int Id) : IQuery<string>;
+public record ValidCommand(string Name) : ICommand;
+public record ValidNotification(int Id) : INotification;
+
+// Invalid - Multiple message interfaces
 public record InvalidMessage(int Id) : IQuery<string>, ICommand;
 public record AnotherInvalid(int Id) : IQuery<string>, INotification;
 public record AlsoInvalid(int Id) : ICommand, INotification;
 
-// Valid - Single interface
-public record ValidQuery(int Id) : IQuery<string>;
-public record ValidCommand(string Name) : ICommand;
-public record ValidNotification(int Id) : INotification;
 ```
 
 A message must be one specific type (query, command, stream query, or notification) - it cannot be multiple types simultaneously.
